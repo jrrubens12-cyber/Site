@@ -1,0 +1,209 @@
+<!--
+  Soarion World - Single-file website (index.html)
+  INSTRUÇÕES RÁPIDAS:
+  1) Salve este arquivo como index.html e abra no navegador para ver localmente.
+  2) Substitua o placeholder do Mercado Pago: procure por href="#MP_LINK#" e cole seu link do Mercado Pago.
+  3) Para a música de fundo coloque o arquivo em assets/music.mp3 ou altere o atributo src do <audio> para um URL público.
+  4) Para hospedar: envie para um repositório no GitHub e ative GitHub Pages, ou suba no Netlify/Vercel (arrastar e soltar). 
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Soarion World - Servidor Palworld</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animated neon gradient background */
+    :root{--glass: rgba(255,255,255,0.06);}
+    body{font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    .bg-animated{
+      background: linear-gradient(120deg,#0f172a,#0b1220);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+    }
+    @keyframes gradient{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .neon-text{ text-shadow: 0 0 8px rgba(255,255,255,0.05), 0 0 16px rgba(99,102,241,0.12) }
+    .glass { background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); backdrop-filter: blur(6px); }
+    .pulse { animation: pulse 2.5s infinite; }
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)} }
+    .card-grad{ background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.06)); }
+    /* floating audio control */
+    .audio-fab{ position: fixed; right: 18px; bottom: 18px; z-index:60 }
+  </style>
+</head>
+<body class="bg-animated min-h-screen text-white">
+  <header class="max-w-6xl mx-auto p-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-2xl">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L15 8H9L12 2Z" fill="white"/></svg>
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold neon-text">Soarion World</h1>
+        <p class="text-sm text-gray-300">Servidor Palworld — Aventuras & Pals</p>
+      </div>
+    </div>
+    <nav class="flex items-center gap-3">
+      <a href="#loja" class="px-4 py-2 rounded-lg glass text-sm">Loja</a>
+      <a href="#eventos" class="px-4 py-2 rounded-lg glass text-sm">Eventos</a>
+      <a href="#sobre" class="px-4 py-2 rounded-lg glass text-sm">Sobre</a>
+      <a id="enter-btn" href="#" class="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-400 to-pink-500 text-black font-semibold">Entrar no Servidor</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+    <!-- Hero -->
+    <section class="relative grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-3 py-1 px-3 rounded-full bg-white/5 w-max">
+          <span class="text-xs">🟢</span>
+          <span class="text-xs">Online 24h — IP: play.soarion.world</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-extrabold">Bem-vindo ao <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-pink-300">Soarion World</span></h2>
+        <p class="text-gray-300 max-w-xl">Explore um mundo repleto de pals raros, eventos semanais e um servidor estável para você e sua guilda. Loja integrada para acelerar sua jornada.</p>
+        <div class="flex gap-3 mt-4">
+          <a href="https://discord.gg/nX3VbqMv" target="_blank" class="px-5 py-3 rounded-lg bg-[#5865F2] hover:brightness-105 font-semibold">Entrar no Discord</a>
+          <a id="mp-btn" href="#MP_LINK#" target="_blank" class="px-5 py-3 rounded-lg bg-gradient-to-r from-yellow-400 to-orange-400 font-semibold">Comprar no Mercado Pago</a>
+        </div>
+      </div>
+
+      <div class="p-6 card-grad rounded-2xl glass shadow-xl">
+        <h3 class="font-bold text-xl">Loja Destaque</h3>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Item 1 -->
+          <div class="p-4 rounded-xl bg-white/5">
+            <h4 class="font-semibold">💎 VIP Soarion</h4>
+            <p class="text-sm text-gray-300">Acesso a áreas VIP, prefixo no chat e +50% de XP.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">20 Coins</span>
+              <a href="#MP_LINK#" target="_blank" class="px-3 py-1 rounded bg-white/10">Comprar</a>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="p-4 rounded-xl bg-white/5">
+            <h4 class="font-semibold">🪙 Pacote 1000 Coins</h4>
+            <p class="text-sm text-gray-300">Compre coins e libere recursos no servidor.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">R$10,00</span>
+              <a href="#MP_LINK#" target="_blank" class="px-3 py-1 rounded bg-white/10">Comprar</a>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="p-4 rounded-xl bg-white/5">
+            <h4 class="font-semibold">🐉 Pal Lendário</h4>
+            <p class="text-sm text-gray-300">Ganhe um pal lendário exclusivo.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">R$25,00</span>
+              <a href="#MP_LINK#" target="_blank" class="px-3 py-1 rounded bg-white/10">Comprar</a>
+            </div>
+          </div>
+          <!-- Item 4 -->
+          <div class="p-4 rounded-xl bg-white/5">
+            <h4 class="font-semibold">🎁 Caixa Misteriosa</h4>
+            <p class="text-sm text-gray-300">Surpresa com itens aleatórios.</p>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold">R$8,00</span>
+              <a href="#MP_LINK#" target="_blank" class="px-3 py-1 rounded bg-white/10">Comprar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventos -->
+    <section id="eventos" class="mt-12">
+      <h3 class="text-2xl font-bold">Próximos Eventos</h3>
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-white/5">
+          <h4 class="font-semibold">Caçada Lendária</h4>
+          <p class="text-sm text-gray-300">Sábado 20:00 — Muito loot e bosses raros.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5">
+          <h4 class="font-semibold">Torneio de PVP</h4>
+          <p class="text-sm text-gray-300">Domingo 18:00 — Inscrições no Discord.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5">
+          <h4 class="font-semibold">Evento de Spawn</h4>
+          <p class="text-sm text-gray-300">Quarta 21:00 — Spawn de pals raros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="mt-12">
+      <h3 class="text-2xl font-bold">Sobre o Servidor</h3>
+      <p class="text-gray-300 mt-3 max-w-3xl">Soarion World é um servidor Palworld focado em comunidade, eventos e economia justa. Regras e listas de mods no nosso Discord.</p>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="mt-12 mb-24">
+      <h3 class="text-2xl font-bold">Contato</h3>
+      <p class="text-gray-300 mt-3">Fale com a equipe pelo Discord ou envie um email para <span class="text-white">contato@soarion.world</span> (opcional).</p>
+    </section>
+  </main>
+
+  <!-- Floating audio control -->
+  <div class="audio-fab">
+    <button id="audio-toggle" class="p-3 rounded-full glass shadow-lg">
+      <svg id="audio-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 9v6h4l3 3V6l-3 3H9z"/></svg>
+    </button>
+  </div>
+
+  <!-- Hidden audio element (replace src with your music file) -->
+  <audio id="bg-audio" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio embutido.
+  </audio>
+
+  <footer class="fixed left-4 bottom-4 text-xs text-gray-400">© Soarion World</footer>
+
+  <script>
+    // Audio toggle logic
+    const audio = document.getElementById('bg-audio');
+    const btn = document.getElementById('audio-toggle');
+    const icon = document.getElementById('audio-icon');
+    let playing = false;
+
+    function updateIcon(){
+      if(playing){
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>';
+      } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 9v6h4l3 3V6l-3 3H9z"/>';
+      }
+    }
+
+    btn.addEventListener('click', async () => {
+      try{
+        if(!playing){
+          await audio.play();
+          playing = true;
+        } else {
+          audio.pause();
+          playing = false;
+        }
+      } catch(err){
+        console.log('Autoplay blocked or error', err);
+        alert('Seu navegador bloqueou a reprodução automática. Clique novamente para ativar a música.');
+      }
+      updateIcon();
+    });
+
+    // Optional: try to autoplay once on load (may be blocked)
+    window.addEventListener('load', () => {
+      audio.volume = 0.25;
+      // don't force play; user will toggle
+    });
+
+    // Small helper: replace placeholder MP links with real ones (for quick editing)
+    document.querySelectorAll('a[href="#MP_LINK#"]').forEach(a => {
+      a.classList.add('opacity-80');
+      a.title = 'Substitua #MP_LINK# pelo link do Mercado Pago no arquivo index.html';
+    });
+  </script>
+</body>
+</html>
